@@ -1,0 +1,750 @@
+# blockchain_security_config.yaml
+# AI-Driven Blockchain Security Framework Configuration
+
+system:
+  name: "Blockchain Security Framework"
+  version: "1.0.0"
+  environment: "production"
+  log_level: "INFO"
+  log_file: "/var/log/blockchain-security/framework.log"
+  max_log_size: 104857600  # 100MB
+
+blockchain:
+  primary_network: "ethereum"
+  networks:
+    - name: "ethereum"
+      rpc_endpoint: "${ETH_RPC_ENDPOINT}"
+      chain_id: 1
+      enabled: true
+      batch_size: 100
+      confirmation_blocks: 12
+    
+    - name: "polygon"
+      rpc_endpoint: "${POLYGON_RPC_ENDPOINT}"
+      chain_id: 137
+      enabled: false
+      batch_size: 50
+      confirmation_blocks: 128
+    
+    - name: "arbitrum"
+      rpc_endpoint: "${ARBITRUM_RPC_ENDPOINT}"
+      chain_id: 42161
+      enabled: false
+      batch_size: 100
+      confirmation_blocks: 2
+
+threat_detection:
+  enabled: true
+  real_time: true
+  batch_processing: true
+  batch_interval: 60  # seconds
+  
+  models:
+    isolation_forest:
+      enabled: true
+      contamination: 0.1
+      n_estimators: 100
+      max_samples: "auto"
+      random_state: 42
+      weight: 0.25
+      update_frequency: "daily"
+    
+    lstm:
+      enabled: true
+      sequence_length: 30
+      hidden_units: 128
+      dropout_rate: 0.2
+      epochs: 50
+      batch_size: 32
+      weight: 0.30
+      update_frequency: "weekly"
+    
+    random_forest:
+      enabled: true
+      n_estimators: 200
+      max_depth: 20
+      min_samples_split: 5
+      min_samples_leaf: 2
+      weight: 0.25
+      update_frequency: "daily"
+    
+    graph_neural:
+      enabled: false  # Requires graph data
+      layers: 3
+      hidden_dim: 64
+      weight: 0.20
+      update_frequency: "weekly"
+  
+  feature_extraction:
+    enabled: true
+    features:
+      - "transaction_amount"
+      - "gas_price"
+      - "frequency"
+      - "address_age"
+      - "interaction_diversity"
+      - "timeseries_values"
+      - "value_velocity"
+      - "entropy_destinations"
+      - "concentration_risk"
+      - "recursive_depth"
+      - "temporal_regularity"
+    
+    normalization: "z-score"
+    outlier_removal: true
+    outlier_threshold: 3.0
+  
+  thresholds:
+    critical: 0.95
+    high: 0.85
+    medium: 0.70
+    low: 0.50
+    ensemble_threshold: 0.70
+  
+  threat_types:
+    double_spend:
+      enabled: true
+      weight: 1.2
+      description: "Transaction spending same output twice"
+    
+    front_running:
+      enabled: true
+      weight: 1.1
+      description: "Inserting transaction before victim's"
+    
+    sybil_attack:
+      enabled: true
+      weight: 1.0
+      description: "Multiple coordinated fake identities"
+    
+    rug_pull:
+      enabled: true
+      weight: 1.2
+      description: "Project creator withdrawing liquidity"
+    
+    flash_loan:
+      enabled: true
+      weight: 0.9
+      description: "Uncollateralized loan manipulation"
+    
+    consensus_failure:
+      enabled: true
+      weight: 1.3
+      description: "Network consensus breakdown"
+    
+    smart_contract_exploit:
+      enabled: true
+      weight: 1.2
+      description: "Vulnerability exploitation"
+    
+    unusual_pattern:
+      enabled: true
+      weight: 0.8
+      description: "Deviation from normal behavior"
+    
+    network_anomaly:
+      enabled: true
+      weight: 0.9
+      description: "Unusual network activity"
+    
+    unauthorized_action:
+      enabled: true
+      weight: 1.1
+      description: "Permission violation"
+
+audit_logging:
+  enabled: true
+  immutable: true
+  
+  blockchain_storage:
+    enabled: true
+    network: "ethereum"
+    contract_address: "${AUDIT_CONTRACT_ADDRESS}"
+    storage_type: "merkle_tree"
+  
+  validators:
+    minimum_required: 2
+    validators:
+      - address: "${VALIDATOR_1_ADDRESS}"
+        weight: 1
+        enabled: true
+      
+      - address: "${VALIDATOR_2_ADDRESS}"
+        weight: 1
+        enabled: true
+      
+      - address: "${VALIDATOR_3_ADDRESS}"
+        weight: 1
+        enabled: true
+  
+  signatures:
+    algorithm: "sha256"
+    min_signatures: 2
+    verification_enabled: true
+  
+  merkle_tree:
+    enabled: true
+    algorithm: "sha256"
+    proof_generation: true
+  
+  retention:
+    policy: "indefinite"
+    min_retention_days: 2555  # 7 years
+    archive_after_days: 365
+    archive_location: "s3://blockchain-security-archive/"
+  
+  log_entries:
+    fields:
+      - "log_id"
+      - "timestamp"
+      - "event_type"
+      - "severity"
+      - "threat_type"
+      - "source_address"
+      - "transaction_hash"
+      - "detection_model"
+      - "confidence_score"
+      - "evidence"
+      - "action_taken"
+      - "actor"
+      - "status"
+      - "hash_previous"
+      - "merkle_root"
+      - "validator_signatures"
+    
+    compression: true
+    encryption:
+      enabled: true
+      algorithm: "AES-256-GCM"
+      key_rotation: "monthly"
+
+alerting:
+  enabled: true
+  real_time: true
+  
+  severity_levels:
+    critical:
+      escalation_enabled: true
+      escalation_delay_minutes: 1
+      notification_priority: "highest"
+    
+    high:
+      escalation_enabled: true
+      escalation_delay_minutes: 5
+      notification_priority: "high"
+    
+    medium:
+      escalation_enabled: false
+      notification_priority: "normal"
+    
+    low:
+      escalation_enabled: false
+      notification_priority: "low"
+  
+  channels:
+    - type: "email"
+      enabled: true
+      recipients: ["security@example.com", "ciso@example.com"]
+      severity_threshold: 3  # Medium and above
+      retry_count: 3
+      retry_delay: 300  # seconds
+    
+    - type: "webhook"
+      enabled: true
+      url: "${WEBHOOK_URL}"
+      severity_threshold: 4  # High and above
+      timeout: 10  # seconds
+      retry_count: 3
+    
+    - type: "slack"
+      enabled: true
+      webhook_url: "${SLACK_WEBHOOK_URL}"
+      channel: "#security-alerts"
+      severity_threshold: 3
+      mention_on_critical: true
+      critical_mention: "@here"
+    
+    - type: "pagerduty"
+      enabled: false
+      integration_key: "${PAGERDUTY_KEY}"
+      severity_threshold: 5  # Critical only
+    
+    - type: "database"
+      enabled: true
+      connection: "postgresql"
+      table: "alerts"
+      retention_days: 365
+
+database:
+  postgresql:
+    host: "${DB_HOST}"
+    port: 5432
+    database: "${DB_NAME}"
+    user: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+    ssl: true
+    ssl_mode: "require"
+    max_connections: 20
+    connection_timeout: 10
+    statement_timeout: 30000
+    
+    tables:
+      transactions: "blockchain_transactions"
+      alerts: "security_alerts"
+      audit_logs: "immutable_audit_logs"
+      threat_patterns: "known_threats"
+
+cache:
+  redis:
+    enabled: true
+    host: "${REDIS_HOST}"
+    port: 6379
+    db: 0
+    password: "${REDIS_PASSWORD}"
+    ssl: true
+    
+    ttl:
+      transaction_cache: 3600
+      model_cache: 86400
+      alert_cache: 604800
+    
+    memory_limit: "4gb"
+    eviction_policy: "allkeys-lru"
+
+api:
+  enabled: true
+  version: "v1"
+  base_path: "/api/v1"
+  
+  server:
+    host: "0.0.0.0"
+    port: 8000
+    workers: 4
+    worker_class: "uvicorn.workers.UvicornWorker"
+    timeout: 30
+    keepalive: 5
+  
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 1000
+    requests_per_hour: 100000
+    burst_size: 100
+    
+    per_ip: true
+    per_user: true
+  
+  cors:
+    enabled: true
+    allowed_origins: ["https://*.example.com"]
+    allowed_methods: ["GET", "POST", "PUT", "DELETE"]
+    allowed_headers: ["Content-Type", "Authorization"]
+    max_age: 3600
+  
+  compression:
+    enabled: true
+    min_size: 1000
+    algorithm: "gzip"
+
+security:
+  authentication:
+    type: "jwt"
+    jwt_secret: "${JWT_SECRET}"
+    jwt_algorithm: "HS256"
+    jwt_expiry: 3600
+    refresh_token_expiry: 604800
+  
+  authorization:
+    enabled: true
+    type: "rbac"  # Role-Based Access Control
+    
+    roles:
+      admin:
+        permissions: ["*"]
+      
+      analyst:
+        permissions: [
+          "read_alerts",
+          "read_audit_logs",
+          "acknowledge_alerts",
+          "export_reports"
+        ]
+      
+      viewer:
+        permissions: [
+          "read_alerts",
+          "read_audit_logs"
+        ]
+  
+  mfa:
+    enabled: true
+    type: "totp"  # Time-based One-Time Password
+    issuer: "Blockchain Security"
+  
+  password_policy:
+    min_length: 12
+    require_uppercase: true
+    require_lowercase: true
+    require_numbers: true
+    require_special: true
+    expiry_days: 90
+    history_count: 5
+  
+  encryption:
+    enabled: true
+    algorithm: "AES-256-GCM"
+    key_management: "kms"  # Key Management Service
+    key_rotation: "monthly"
+  
+  tls:
+    enabled: true
+    min_version: "1.2"
+    certificate: "${TLS_CERT_PATH}"
+    private_key: "${TLS_KEY_PATH}"
+  
+  secrets_management:
+    type: "hashicorp-vault"
+    vault_addr: "${VAULT_ADDR}"
+    vault_token: "${VAULT_TOKEN}"
+
+monitoring:
+  enabled: true
+  
+  prometheus:
+    enabled: true
+    port: 9090
+    scrape_interval: 15
+    evaluation_interval: 15
+  
+  grafana:
+    enabled: true
+    host: "grafana.example.com"
+    admin_user: "${GRAFANA_ADMIN}"
+    admin_password: "${GRAFANA_PASSWORD}"
+  
+  metrics:
+    - name: "threat_detection_rate"
+      type: "gauge"
+      unit: "threats/hour"
+    
+    - name: "model_accuracy"
+      type: "gauge"
+      unit: "percentage"
+    
+    - name: "api_latency"
+      type: "histogram"
+      buckets: [0.01, 0.05, 0.1, 0.5, 1.0, 2.0]
+    
+    - name: "audit_log_writes"
+      type: "counter"
+      unit: "operations"
+
+logging:
+  enabled: true
+  
+  elasticsearch:
+    enabled: true
+    host: "${ES_HOST}"
+    port: 9200
+    index_prefix: "blockchain-security"
+    retention_days: 90
+  
+  logstash:
+    enabled: true
+    host: "${LOGSTASH_HOST}"
+    port: 5000
+    protocol: "tcp"
+  
+  kibana:
+    enabled: true
+    host: "kibana.example.com"
+    port: 5601
+  
+  levels:
+    root: "INFO"
+    blockchain_security: "DEBUG"
+    threat_detection: "INFO"
+    audit_logging: "DEBUG"
+    api: "INFO"
+
+machine_learning:
+  training:
+    enabled: true
+    schedule: "daily"
+    training_time: "02:00"  # UTC
+    min_samples: 1000
+    test_split: 0.2
+    validation_split: 0.1
+  
+  model_validation:
+    enabled: true
+    min_accuracy: 0.85
+    min_precision: 0.90
+    min_recall: 0.80
+    max_false_positive_rate: 0.05
+  
+  data_quality:
+    enabled: true
+    check_frequency: "hourly"
+    outlier_detection: true
+    data_drift_monitoring: true
+    missing_value_threshold: 0.05
+
+compliance:
+  frameworks:
+    - name: "GDPR"
+      enabled: true
+    
+    - name: "SOC2"
+      enabled: true
+    
+    - name: "ISO27001"
+      enabled: true
+  
+  requirements:
+    data_retention: 2555  # days (7 years)
+    audit_trail: true
+    access_logging: true
+    encryption: true
+    breach_notification: 72  # hours
+
+---
+# requirements.txt
+# Python dependencies for Blockchain Security Framework
+
+# Core dependencies
+python>=3.10
+asyncio-contextmanager>=1.0.0
+
+# Web framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Data processing
+numpy==1.26.2
+pandas==2.1.3
+scipy==1.11.4
+
+# Machine Learning
+scikit-learn==1.3.2
+tensorflow==2.14.0
+keras==2.14.0
+joblib==1.3.2
+
+# Blockchain
+web3==6.11.0
+eth-account==0.10.0
+eth-keys==0.4.0
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+alembic==1.12.1
+
+# Cache
+redis==5.0.1
+hiredis==2.2.3
+
+# Message Queue
+kafka-python==2.0.2
+
+# Monitoring & Logging
+prometheus-client==0.19.0
+python-json-logger==2.0.7
+elasticsearch==8.10.0
+
+# Authentication
+pyjwt==2.8.1
+python-multipart==0.0.6
+passlib==1.7.4
+
+# Security
+cryptography==41.0.7
+pycryptodome==3.19.0
+python-dotenv==1.0.0
+hvac==1.2.1  # HashiCorp Vault
+
+# Configuration
+pyyaml==6.0.1
+toml==0.10.2
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+
+# Development
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+pylint==3.0.3
+isort==5.13.2
+
+# Utilities
+requests==2.31.0
+httpx==0.25.2
+click==8.1.7
+loguru==0.7.2
+
+---
+# Dockerfile
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    postgresql-client \
+    redis-tools \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application
+COPY . .
+
+# Set environment
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Expose ports
+EXPOSE 8000 9090
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Run application
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+---
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-blockchain_security}
+      POSTGRES_USER: ${DB_USER:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-securepassword}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redispassword}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Elasticsearch
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q 'yellow\\|green'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Kibana
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.10.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+
+  # Grafana
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  # Main Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER:-admin}:${DB_PASSWORD:-securepassword}@postgres:5432/${DB_NAME:-blockchain_security}
+      - REDIS_HOST=redis
+      - ELASTICSEARCH_HOST=elasticsearch
+      - ETH_RPC_ENDPOINT=${ETH_RPC_ENDPOINT}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+
+volumes:
+  postgres_data:
+  redis_data:
+  es_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  default:
+    name: blockchain-security-network
